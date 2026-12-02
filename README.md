@@ -1,4 +1,4 @@
-### Greenx Platform v2.0
+# Greenx Platform v2.0
 
 ## Overview
 
