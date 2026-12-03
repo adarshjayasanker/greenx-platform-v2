@@ -18,6 +18,7 @@ import RootLayout from "../layouts/RootLayout";
 import RequireAuth from "./RequireAuth";
 import Enquiries from "../pages/admin/Enquiries";
 import EnquiryDetails from "../pages/admin/EnquiryDetails";
+import AdminServices from "../pages/admin/AdminServices";
 
 
 const router = createBrowserRouter(
@@ -42,6 +43,7 @@ const router = createBrowserRouter(
                         <Route path="dashboard" element={<Dashboard/>}/>
                         <Route path="leads" element={<Enquiries/>}/>
                         <Route path="leads/:id" element={<EnquiryDetails/>}/>
+                        <Route path="services" element={<AdminServices/>}/>
                     </Route>
                 </Route>
 

@@ -6,6 +6,10 @@ const navigationItems = [
     {
         label: "Leads",
         path: "/greenx-admin/leads",
+    },
+    {
+        label: "Services",
+        path: "/greenx-admin/services",
     }
 ];
 
