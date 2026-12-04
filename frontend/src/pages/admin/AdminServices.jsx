@@ -22,9 +22,11 @@ const AdminServices = () => {
         createService,
         updateService,
         updateServiceStatus,
+        reorderServices,
         isCreating,
         isUpdating,
         isUpdatingStatus,
+        isReordering,
         error: actionError,
         clearError,
     } = useServiceActions();
@@ -39,6 +41,38 @@ const AdminServices = () => {
         setSelectedService(null);
         setIsFormOpen(true);
     };
+
+    const handleMoveUp = async(index) => {
+        if(index <= 0 || isReordering) return;
+        const reorderedServices = [...services];
+        [reorderedServices[index-1], reorderedServices[index]] = [reorderedServices[index], reorderedServices[index-1]];
+        const items = reorderedServices.map((service, index) => ({
+            id: service.id,
+            displayOrder: index+1,
+        }));
+        try{
+            await reorderServices(items);
+            refreshServices();
+        }catch{
+            //The mutation hook stores the API error
+        }
+    };
+
+    const handleMoveDown = async(index) => {
+        if(index >= services.length - 1 || isReordering) return;
+        const reorderedServices = [...services];
+        [reorderedServices[index], reorderedServices[index + 1]] = [reorderedServices[index + 1], reorderedServices[index]];
+        const items = reorderedServices.map((service, index) => ({
+            id: service.id,
+            displayOrder: index + 1,
+        }));
+        try{
+            await reorderServices(items);
+            refreshServices();
+        }catch{
+            //The mutation hook stores the API error.
+        }
+    }
 
     // Open the form for editing an existing service.
     const handleEdit = (service) => {
@@ -193,7 +227,10 @@ const AdminServices = () => {
                         services={services}
                         onEdit={handleEdit}
                         onToggleStatus={handleToggleStatus}
+                        onMoveUp={handleMoveUp}
+                        onMoveDown={handleMoveDown}
                         isUpdatingStatus={isUpdatingStatus}
+                        isReordering={isReordering}
                     />
                 </>
             )}
